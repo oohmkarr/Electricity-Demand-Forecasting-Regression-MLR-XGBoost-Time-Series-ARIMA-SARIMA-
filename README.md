@@ -32,5 +32,11 @@ flowchart LR
     G --> H
 ```
 
-### Key Takeaways
-* A **time-aware split** prevents future information from leaking into training.
+### 🔑 Key Takeaways
+
+* **Time-Aware Splitting Eliminates Data Leakage:** Using a chronological train-test split ensures the models are strictly evaluated on unseen future data, preventing temporal leakage and producing realistic estimates of real-world forecasting performance.
+* **Target Definition Matters for Multi-Zone Consistency:** Forecasting the **average electricity consumption across the three zones** rather than their combined total load normalises the scale, reduces distortion from individual zone spikes, and keeps cross-horizon comparisons clean and interpretable.
+* **Exogenous Features vs. Historical Autocorrelation:** Comparing regression models (**MLR, XGBoost**) against classical time-series models (**ARIMA, SARIMA**) highlights a fundamental trade-off—weather- and calendar-driven models capture external demand drivers, while time-series models rely solely on past consumption patterns and repeating seasonality.
+* **Linear Baseline vs. Non-Linear Flexibility:** **Multiple Linear Regression (MLR)** establishes a fast, interpretable benchmark for linear relationships, whereas **XGBoost** captures complex non-linear interactions between weather variables and calendar effects that often drive sudden short-term demand shifts.
+* **Seasonality Becomes Critical as Horizons Expand:** Moving from **1-day (short-term)** to **1-week** and **1-month (medium-term)** windows increases forecast uncertainty. While feature-rich models excel when short-term weather inputs are reliable, **SARIMA** explicitly accounts for repeating daily and weekly cycles, offering stronger structural stability over longer horizons.
+* **Multi-Metric Evaluation Gives the Full Picture:** Tracking **RMSE** (sensitive to large peak errors), **MAE** (easy-to-interpret average error in consumption units), and **MAPE (%)** (scale-free percentage error) ensures model selection accounts for both peak-load reliability and overall consistency across horizons.
